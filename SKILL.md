@@ -23,6 +23,8 @@ The scripts live in `~/.claude/skills/seo-strategy/scripts/` and own config reso
 1. `.seo-content/config.json` in the current working directory (the project). If this file has a `gscIntegration` block, it decides: `enabled: false` stops the run with an error.
 2. `~/.claude/skills/seo-strategy/config.json` (personal fallback), used only when the project has no config or its config has no `gscIntegration` block.
 
+Output goes to `gscIntegration.dataDir` if set, otherwise `<outputDir>/gsc-data`, where `outputDir` comes from the project's `.seo-content/config.json` (default `.seo-content`). The config file never moves, even when `outputDir` points elsewhere. Report the data path the script prints rather than assuming `.seo-content/gsc-data`.
+
 Because both config and output paths resolve against the cwd, **always run the scripts from the project root by absolute path. Never `cd` into the skill directory.** The scripts refuse to run from there.
 
 ## Steps
